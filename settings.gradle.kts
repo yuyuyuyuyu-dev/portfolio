@@ -1,4 +1,4 @@
-rootProject.name = "Portfolio"
+rootProject.name = "website"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
@@ -28,4 +28,5 @@ dependencyResolutionManagement {
     }
 }
 
-include(":composeApp")
+include(":shared")
+include(":webApp")

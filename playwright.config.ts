@@ -9,7 +9,7 @@ export default defineConfig({
 	},
 	webServer: {
 		command:
-			"npx --no http-server composeApp/build/dist/wasmJs/productionExecutable -a 127.0.0.1 -p 0 -c-1",
+			"npx --no http-server webApp/build/dist/wasmJs/productionExecutable -a 127.0.0.1 -p 0 -c-1",
 		wait: {
 			stdout: /Available on:\s+http:\/\/127\.0\.0\.1:(?<app_port>\d+)/,
 		},
