@@ -7,8 +7,6 @@
     <string name="hero_role">Developer Tools Engineer</string>
     <string name="hero_see_works">See what I made</string>
     <string name="hero_contact">Contact me</string>
-    <string name="card_front">Front (Japanese)</string>
-    <string name="card_back">Back (English)</string>
 
     <string name="stack_title">Tech stack</string>
     <string name="stack_description">The technologies used in the works in the gallery, counted by the number of works.</string>

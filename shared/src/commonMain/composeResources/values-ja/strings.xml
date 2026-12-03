@@ -7,8 +7,6 @@
     <string name="hero_role">デベロッパーツールエンジニア</string>
     <string name="hero_see_works">作ったものを見る</string>
     <string name="hero_contact">連絡する</string>
-    <string name="card_front">表（日本語）</string>
-    <string name="card_back">裏（English）</string>
 
     <string name="stack_title">技術スタック</string>
     <string name="stack_description">ギャラリーに載せた作品で使った技術を、作品の数で数えています。</string>

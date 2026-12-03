@@ -28,7 +28,6 @@ fun SegmentedToggle(
     selectedIndex: Int,
     onSelect: (index: Int) -> Unit,
     modifier: Modifier = Modifier,
-    unselectedBackground: Color = Color.Transparent,
 ) {
     val shape = RoundedCornerShape(size = 8.dp)
     Row(
@@ -36,7 +35,6 @@ fun SegmentedToggle(
             modifier
                 .clip(shape)
                 .border(width = 1.dp, color = GruvboxLight.border, shape = shape)
-                .background(unselectedBackground)
                 .selectableGroup(),
     ) {
         labels.forEachIndexed { index, label ->

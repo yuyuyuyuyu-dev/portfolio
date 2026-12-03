@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.yuyuyuyuyu.website.ui.components.LinkButton
@@ -41,6 +42,7 @@ fun HeroSection(
     onOpenGallery: () -> Unit,
     onScrollToContact: () -> Unit,
 ) {
+    val cardSide = if (Locale.current.language == "ja") BusinessCardSide.Front else BusinessCardSide.Back
     PageColumn(verticalPadding = PaddingValues(top = 72.dp, bottom = 64.dp)) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             if (maxWidth >= twoColumnMinWidth) {
@@ -53,12 +55,12 @@ fun HeroSection(
                         onScrollToContact = onScrollToContact,
                         modifier = Modifier.weight(weight = 1f),
                     )
-                    BusinessCardWithSideToggle(modifier = Modifier.weight(weight = 1f).widthIn(max = 600.dp))
+                    BusinessCard(side = cardSide, modifier = Modifier.weight(weight = 1f).widthIn(max = 600.dp))
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(48.dp)) {
                     Profile(onOpenGallery = onOpenGallery, onScrollToContact = onScrollToContact)
-                    BusinessCardWithSideToggle()
+                    BusinessCard(side = cardSide)
                 }
             }
         }

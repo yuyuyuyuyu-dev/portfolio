@@ -17,10 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -32,14 +28,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import dev.yuyuyuyuyu.website.ui.components.SegmentedToggle
 import dev.yuyuyuyuyu.website.ui.components.dashedBorder
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
 import dev.yuyuyuyuyu.website.ui.theme.LocalCodeFontFamily
-import org.jetbrains.compose.resources.stringResource
-import website.shared.generated.resources.Res
-import website.shared.generated.resources.card_back
-import website.shared.generated.resources.card_front
 
 private const val CARD_WIDTH_MM = 91f
 private const val CARD_HEIGHT_MM = 55f
@@ -68,24 +59,6 @@ enum class BusinessCardSide(
 ) {
     Front(personName = "小林 勇", roleTitle = "デベロッパーツールエンジニア"),
     Back(personName = "Yu Kobayashi", roleTitle = "Developer Tools Engineer"),
-}
-
-@Composable
-fun BusinessCardWithSideToggle(modifier: Modifier = Modifier) {
-    var side by remember { mutableStateOf(BusinessCardSide.Front) }
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        BusinessCard(side = side)
-        SegmentedToggle(
-            labels = listOf(stringResource(Res.string.card_front), stringResource(Res.string.card_back)),
-            selectedIndex = side.ordinal,
-            onSelect = { index -> side = BusinessCardSide.entries[index] },
-            unselectedBackground = GruvboxLight.surface,
-        )
-    }
 }
 
 @Composable
