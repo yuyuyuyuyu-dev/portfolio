@@ -6,3 +6,21 @@ body {
 	padding: 0;
 	overflow: hidden;
 }
+
+@font-face {
+	font-family: "M PLUS 1 Code";
+	src: url("composeResources/website.shared.generated.resources/font/mplus_1_code.ttf")
+		format("truetype");
+	font-weight: 100 900;
+}
+
+@font-face {
+	font-family: "Noto Sans JP";
+	src: url("composeResources/website.shared.generated.resources/font/noto_sans_jp.ttf")
+		format("truetype");
+	font-weight: 100 900;
+}
+
+div:has(> .business-card) {
+	pointer-events: none;
+}

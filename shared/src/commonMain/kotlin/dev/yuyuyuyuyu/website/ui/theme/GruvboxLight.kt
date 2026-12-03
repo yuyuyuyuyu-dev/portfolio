@@ -20,7 +20,4 @@ object GruvboxLight {
     val aqua = Color(color = 0xFF427B58)
     val purple = Color(color = 0xFF8F3F71)
     val pink = Color(color = 0xFFD3869B)
-    val nearBlack = Color(color = 0xFF1D2021)
-    val glassFill = Color(color = 0x405881C1)
-    val glassEdge = Color(color = 0x995881C1)
 }

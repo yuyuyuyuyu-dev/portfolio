@@ -1,0 +1,168 @@
+:host {
+	--gb-bg: #fbf1c7;
+	--gb-fg: #3c3836;
+	--gb-gray: #928374;
+	--gb-orange: #af3a03;
+	--gb-green: #79740e;
+	--gb-purple: #8f3f71;
+	--gb-aqua: #427b58;
+	--gb-blue: #076678;
+
+	--arisu-blue: rgba(88, 129, 193, 0.25);
+	--arisu-border: rgba(88, 129, 193, 0.6);
+}
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "M PLUS 1 Code", monospace;
+}
+
+.card-container {
+	width: 97mm;
+	height: 61mm;
+	background-color: var(--gb-bg);
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	position: relative;
+	overflow: hidden;
+}
+
+.fill-area {
+	padding: 3mm;
+	width: 100%;
+	height: 100%;
+	position: relative;
+}
+
+.finished-area {
+	width: 91mm;
+	height: 55mm;
+	position: relative;
+}
+
+.guaranteed-print-area {
+	width: 85mm;
+	height: 49mm;
+	margin: 3mm;
+	position: relative;
+	padding: 2.5mm 2.5mm 2.5mm 1mm;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+}
+
+.editor-area {
+	display: flex;
+	font-size: 8.5px;
+	line-height: 1.4;
+	color: var(--gb-fg);
+}
+
+.line-numbers {
+	color: var(--gb-gray);
+	text-align: right;
+	width: 12px;
+	padding-right: 4px;
+	user-select: none;
+	border-right: 1px solid #d5c4a1;
+	margin-right: 6px;
+}
+
+.code-content {
+	white-space: pre;
+}
+
+.hl-anno {
+	color: var(--gb-purple);
+	font-weight: 600;
+}
+.hl-keyword {
+	color: var(--gb-orange);
+	font-weight: 600;
+}
+.hl-type {
+	color: var(--gb-aqua);
+}
+.hl-string {
+	color: var(--gb-green);
+	font-family: "Noto Sans JP", sans-serif;
+	font-size: 8.5px;
+}
+.hl-prop {
+	color: var(--gb-blue);
+}
+
+.glass-panel {
+	position: absolute;
+	right: 1.5mm;
+	top: 1.5mm;
+	bottom: 1.5mm;
+	width: 20mm;
+	background-color: var(--arisu-blue);
+	backdrop-filter: blur(4px);
+	-webkit-backdrop-filter: blur(4px);
+	border: 1px solid var(--arisu-border);
+	border-radius: 6px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3mm;
+	z-index: 10;
+}
+
+.qr-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+}
+
+.qr-item span {
+	font-size: 6px;
+	color: #1d2021;
+	font-weight: 700;
+	font-family: "Noto Sans JP", sans-serif;
+}
+
+.qr-box {
+	width: 16mm;
+	height: 16mm;
+	background-color: white;
+	border-radius: 3px;
+	padding: 1.5mm;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.qr-box img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	image-rendering: pixelated;
+}
+
+:host {
+	all: initial;
+	display: block;
+	pointer-events: none;
+	width: 100%;
+	height: 100%;
+}
+
+.finished-area-viewport {
+	position: relative;
+	width: 91mm;
+	height: 55mm;
+	overflow: hidden;
+	transform-origin: 0 0;
+	transform: scale(var(--card-scale, 1));
+}
+
+.finished-area-viewport > .card-container {
+	margin: -3mm 0 0 -3mm;
+	box-shadow: none;
+}
