@@ -147,6 +147,7 @@
 
 :host {
 	all: initial;
+	visibility: inherit;
 	display: block;
 	pointer-events: none;
 	width: 100%;
