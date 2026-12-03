@@ -1,0 +1,54 @@
+<resources>
+    <string name="nav_top">Home</string>
+    <string name="nav_gallery">Gallery</string>
+    <string name="footer_licenses">Licenses</string>
+
+    <string name="hero_name">Yu Kobayashi</string>
+    <string name="hero_role">Developer Tools Engineer</string>
+    <string name="hero_see_works">See what I made</string>
+    <string name="hero_contact">Contact me</string>
+
+    <string name="stack_title">Tech stack</string>
+    <string name="stack_description">The technologies used in the works in the gallery, counted by the number of works.</string>
+    <string name="stack_works">works</string>
+    <string name="stack_technologies">technologies</string>
+    <string name="stack_categories">categories</string>
+    <string name="stack_languages">Languages</string>
+    <string name="stack_frameworks">Frameworks &amp; tools</string>
+    <string name="stack_count">%1$d</string>
+
+    <string name="contact_title">Contact</string>
+    <string name="contact_email">Email</string>
+
+    <string name="support_title">Support</string>
+    <string name="support_description">If something I made helped you, your support would make me happy.</string>
+
+    <string name="gallery_title">Gallery</string>
+    <string name="gallery_description">Things I have built and still maintain. Each page shows the README of its repository.</string>
+    <string name="gallery_works">Works</string>
+    <string name="read_readme">Read the README</string>
+
+    <string name="category_app">App</string>
+    <string name="category_cli_tool">CLI tool</string>
+    <string name="category_library">Library</string>
+    <string name="category_plugin">Plugin</string>
+    <string name="category_github_action">GitHub Action</string>
+
+    <string name="about_input_source_handler">A simple macOS utility to switch input sources using custom keyboard shortcuts.</string>
+    <string name="about_uncompressed_cd_ripper">This app rips CDs without compression.</string>
+    <string name="about_html2pdf">Converts HTML to PDF using Chromium.</string>
+    <string name="about_create_typography">A library for Android and Compose Multiplatform, provide functions that create Typography from font name or FontFamily.</string>
+    <string name="about_my_composables">My composable functions</string>
+    <string name="about_compose_pwa">This Gradle plugin builds your Compose Multiplatform web app as a progressive web app (PWA).</string>
+    <string name="about_assert_no_unexpected_changes">This action asserts that your desktop app, CLI tool or anything else makes no unexpected changes.</string>
+
+    <string name="detail_tech_stack">Tech stack</string>
+    <string name="detail_source_note">This text is the README.md of %1$s, shown as it is.</string>
+    <string name="detail_releases">Releases</string>
+    <string name="detail_readme_unavailable">This README cannot be shown here yet.</string>
+    <string name="detail_read_on_github">Read it on GitHub</string>
+    <string name="detail_back_to_gallery">Back to Gallery</string>
+    <string name="translation_badge">Translation</string>
+    <string name="translation_note">This text is a translation of the README.md of the repository. The original may be newer.</string>
+    <string name="read_original">Read the original</string>
+</resources>

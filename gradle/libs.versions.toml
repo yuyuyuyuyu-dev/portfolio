@@ -5,6 +5,7 @@ detekt = "1.23.8"
 kotlin = "2.4.21"
 ktlint = "14.2.0"
 ktlint-cli = "1.8.0"
+markdownRenderer = "0.46.0"
 material3 = "1.13.0"
 version-catalog-update = "1.1.2"
 
@@ -19,6 +20,7 @@ compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMul
 compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 ktlint-cli = { module = "com.pinterest.ktlint:ktlint-cli", version.ref = "ktlint-cli" }
+markdownRenderer-m3 = { module = "com.mikepenz:multiplatform-markdown-renderer-m3", version.ref = "markdownRenderer" }
 
 [plugins]
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
