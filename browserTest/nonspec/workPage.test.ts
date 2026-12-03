@@ -1,0 +1,161 @@
+import { expect, test } from "./site";
+
+test.describe("in English", () => {
+	test.use({ locale: "en-US" });
+
+	test("should show the README fetched from the repository", async ({
+		page,
+		externalServers,
+	}) => {
+		// Arrange
+		await externalServers.serveReadme(
+			"ComposePWA",
+			"# Fetched README\n\nThe body of the fetched README.\n",
+		);
+
+		// Act
+		await page.goto("/#/gallery/ComposePWA");
+
+		// Assert
+		await expect(
+			page.getByRole("heading", { name: "Fetched README" }),
+		).toBeVisible();
+		await expect(
+			page.getByText("The body of the fetched README."),
+		).toBeVisible();
+	});
+
+	test("should say so when the README cannot be fetched", async ({
+		page,
+		externalServers,
+	}) => {
+		// Arrange
+		await externalServers.failReadme("ComposePWA");
+
+		// Act
+		await page.goto("/#/gallery/ComposePWA");
+
+		// Assert
+		await expect(
+			page.getByText("The README could not be loaded."),
+		).toBeVisible();
+	});
+
+	test("should show the badge images of the README, linked or not", async ({
+		page,
+		externalServers,
+	}) => {
+		// Arrange
+		await externalServers.serveReadme(
+			"ComposePWA",
+			[
+				"# ComposePWA",
+				"",
+				"![Plain](https://badges.example/plain.svg)",
+				"[![Linked](https://badges.example/linked.svg)](https://example.com/linked)",
+				'<a href="https://example.com/html"><img src="https://badges.example/html.svg" alt="Html"></a>',
+				"",
+				'<img width="300" alt="Screenshot" src="https://badges.example/screenshot.svg" />',
+				"",
+			].join("\n"),
+		);
+		await externalServers.serveImage(
+			"https://badges.example/plain.svg",
+			90,
+			20,
+		);
+		await externalServers.serveImage(
+			"https://badges.example/linked.svg",
+			90,
+			20,
+		);
+		await externalServers.serveImage(
+			"https://badges.example/html.svg",
+			120,
+			20,
+		);
+		await externalServers.serveImage(
+			"https://badges.example/screenshot.svg",
+			1200,
+			600,
+		);
+
+		// Act
+		await page.goto("/#/gallery/ComposePWA");
+
+		// Assert
+		for (const [description, width, height] of [
+			["Plain", 90, 20],
+			["Linked", 90, 20],
+			["Html", 120, 20],
+			["Screenshot", 300, 150],
+		] as const) {
+			const image = page.getByRole("img", { name: description });
+			await expect(image).toBeVisible();
+			expect(await image.boundingBox()).toMatchObject({ width, height });
+		}
+	});
+
+	test("should scroll to the heading that a README link points to", async ({
+		page,
+		externalServers,
+	}) => {
+		// Arrange
+		await externalServers.serveReadme(
+			"ComposePWA",
+			[
+				"# ComposePWA",
+				"",
+				"- [Far away heading](#far-away-heading)",
+				"",
+				...Array.from({ length: 80 }, (_, index) => `Filler ${index}\n`),
+				"## Far away heading",
+				"",
+			].join("\n"),
+		);
+		await page.goto("/#/gallery/ComposePWA");
+		const farAwayHeading = page.getByRole("heading", {
+			name: "Far away heading",
+		});
+		await expect(farAwayHeading).not.toBeInViewport();
+
+		// Act
+		await page
+			.getByText("Far away heading", { exact: true })
+			.first()
+			.click({ force: true, position: { x: 40, y: 10 } });
+
+		// Assert
+		await expect(farAwayHeading).toBeInViewport();
+	});
+});
+
+test.describe("in Japanese", () => {
+	test.use({ locale: "ja-JP" });
+
+	test("should show the translation kept in the site instead of fetching the README", async ({
+		page,
+		externalServers,
+	}) => {
+		// Act
+		await page.goto("/#/gallery/ComposePWA");
+
+		// Assert
+		await expect(page.getByRole("heading", { name: "目次" })).toBeVisible();
+		expect(
+			externalServers.requestedUrls.filter((url) =>
+				url.startsWith("https://raw.githubusercontent.com/"),
+			),
+		).toEqual([]);
+	});
+
+	test("should say that a work has no translation yet", async ({ page }) => {
+		// Act
+		await page.goto("/#/gallery/html2pdf");
+
+		// Assert
+		await expect(
+			page.getByText("このページでは、まだREADMEを表示できません。"),
+		).toBeVisible();
+	});
+});
