@@ -21,10 +21,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.yuyuyuyuyu.website.language.LocalSiteLanguage
+import dev.yuyuyuyuyu.website.language.SiteLanguage
+import dev.yuyuyuyuyu.website.navigation.Route
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
 import dev.yuyuyuyuyu.website.ui.theme.LocalCodeFontFamily
 import org.jetbrains.compose.resources.stringResource
@@ -35,10 +37,11 @@ import website.shared.generated.resources.nav_top
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SiteHeader(
-    currentSection: SiteSection,
-    onOpenTop: () -> Unit,
-    onOpenGallery: () -> Unit,
+    currentSection: SiteSection?,
+    onNavigate: (Route) -> Unit,
+    onSelectLanguage: (SiteLanguage) -> Unit,
 ) {
+    val currentLanguage = LocalSiteLanguage.current
     Column(modifier = Modifier.background(GruvboxLight.surface)) {
         PageColumn(verticalPadding = PaddingValues(vertical = 12.dp)) {
             FlowRow(
@@ -47,7 +50,7 @@ fun SiteHeader(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-                SiteLogo(onClick = onOpenTop)
+                SiteLogo(onClick = { onNavigate(Route.Top) })
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -57,18 +60,21 @@ fun SiteHeader(
                         NavigationItem(
                             label = stringResource(Res.string.nav_top),
                             isCurrent = currentSection == SiteSection.Top,
-                            onClick = onOpenTop,
+                            onClick = { onNavigate(Route.Top) },
                         )
                         NavigationItem(
                             label = stringResource(Res.string.nav_gallery),
                             isCurrent = currentSection == SiteSection.Gallery,
-                            onClick = onOpenGallery,
+                            onClick = { onNavigate(Route.Gallery) },
                         )
                     }
                     SegmentedToggle(
-                        labels = listOf("日本語", "English"),
-                        selectedIndex = if (Locale.current.language == "ja") 0 else 1,
-                        onSelect = {},
+                        labels = SiteLanguage.entries.map { language -> language.label },
+                        selectedIndex = currentLanguage.ordinal,
+                        onSelect = { index ->
+                            val selectedLanguage = SiteLanguage.entries[index]
+                            if (selectedLanguage != currentLanguage) onSelectLanguage(selectedLanguage)
+                        },
                     )
                 }
             }

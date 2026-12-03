@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.yuyuyuyuyu.website.ui.components.PageColumn
 import dev.yuyuyuyuyu.website.ui.components.SectionHeading
-import dev.yuyuyuyuyu.website.ui.components.clickableWithHandCursor
 import dev.yuyuyuyuyu.website.ui.components.opensUrl
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
 import org.jetbrains.compose.resources.DrawableResource
@@ -69,7 +68,7 @@ fun SupportSection() {
                     icon = Res.drawable.ic_coffee,
                     iconTint = GruvboxLight.orange,
                     isEmphasized = false,
-                    modifier = Modifier.clickableWithHandCursor(onClick = {}),
+                    modifier = Modifier.opensUrl(url = "https://buymeacoffee.com/yuyuyuyuyu_dev"),
                 )
             }
         }

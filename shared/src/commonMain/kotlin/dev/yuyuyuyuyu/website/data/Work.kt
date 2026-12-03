@@ -27,10 +27,24 @@ data class Work(
     val name: String,
     val category: WorkCategory,
     val about: StringResource,
-    val techs: List<String>,
+    val techs: List<Tech>,
     val platforms: List<String>,
     val distribution: DistributionLink?,
 ) {
     val repositoryUrl: String = "https://github.com/yuyuyuyuyu-dev/$name"
     val releasesUrl: String = "$repositoryUrl/releases"
+    val readmeUrl: String = "https://raw.githubusercontent.com/yuyuyuyuyu-dev/$name/HEAD/README.md"
+
+    fun resolveReadmeLink(link: String): String =
+        when {
+            link.contains("://") || link.startsWith("mailto:") -> link
+            link.startsWith("#") -> "$repositoryUrl$link"
+            else -> "$repositoryUrl/blob/HEAD/${link.removePrefix("./")}"
+        }
+
+    fun resolveReadmeImage(source: String): String =
+        when {
+            source.contains("://") -> source
+            else -> "https://raw.githubusercontent.com/yuyuyuyuyu-dev/$name/HEAD/${source.removePrefix("./")}"
+        }
 }

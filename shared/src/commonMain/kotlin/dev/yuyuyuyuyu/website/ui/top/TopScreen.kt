@@ -12,6 +12,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInRoot
+import dev.yuyuyuyuyu.website.data.Work
+import dev.yuyuyuyuyu.website.language.SiteLanguage
+import dev.yuyuyuyuyu.website.navigation.Route
 import dev.yuyuyuyuyu.website.ui.components.SitePage
 import dev.yuyuyuyuyu.website.ui.components.SiteSection
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
@@ -19,8 +22,9 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun TopScreen(
-    onOpenTop: () -> Unit,
-    onOpenGallery: () -> Unit,
+    works: List<Work>,
+    onNavigate: (Route) -> Unit,
+    onSelectLanguage: (SiteLanguage) -> Unit,
 ) {
     val scrollState = rememberScrollState()
     val coroutineScope = rememberCoroutineScope()
@@ -28,18 +32,18 @@ fun TopScreen(
 
     SitePage(
         currentSection = SiteSection.Top,
-        onOpenTop = onOpenTop,
-        onOpenGallery = onOpenGallery,
+        onNavigate = onNavigate,
+        onSelectLanguage = onSelectLanguage,
         scrollState = scrollState,
     ) {
         HeroSection(
-            onOpenGallery = onOpenGallery,
+            onOpenGallery = { onNavigate(Route.Gallery) },
             onScrollToContact = {
                 coroutineScope.launch { scrollState.animateScrollTo(value = contactSectionOffset.toInt()) }
             },
         )
         HorizontalDivider(color = GruvboxLight.border)
-        TechStackSection()
+        TechStackSection(works = works)
         HorizontalDivider(color = GruvboxLight.border)
         Column(
             modifier =
