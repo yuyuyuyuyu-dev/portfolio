@@ -8,7 +8,7 @@
 
 ```toml
 [versions]
-myComposables = "x.x.x" # Please replace with the latest version.
+myComposables = "x.x.x" # 最新のバージョンに置き換えてください。
 
 [libraries]
 myComposables = { module = "dev.yuyuyuyuyu:my-composables", version.ref = "myComposables" }

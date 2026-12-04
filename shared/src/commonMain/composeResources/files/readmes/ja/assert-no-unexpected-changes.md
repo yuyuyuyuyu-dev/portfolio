@@ -30,27 +30,27 @@ D /expected
 ## 使い方
 
 ```yaml
-# Please replace ${checkout-latest-version} and ${this-action-latest-version} with the latest version numbers, such as `v1`.
-runs-on: ubuntu-latest # Must be a Linux runner.
+# ${checkoutの最新バージョン} と ${このアクションの最新バージョン} は、`v1` のような最新のバージョン番号に置き換えてください。
+runs-on: ubuntu-latest # Linuxのランナーである必要があります。
 steps:
-  - uses: actions/checkout@${checkout-latest-version}
-  - uses: yuyuyuyuyu-dev/assert-no-unexpected-changes@${this-action-latest-version}
+  - uses: actions/checkout@${checkoutの最新バージョン}
+  - uses: yuyuyuyuyu-dev/assert-no-unexpected-changes@${このアクションの最新バージョン}
     with:
-      arrange: | # Optional. Run in `sh`. Its changes are not checked.
-        some-setup-commands
-        for-example-install-the-dependencies
-        build-the-thing
-        or-anything-else
-      act: | # Run in `sh`. Its changes are checked.
-        some-commands-to-verify
-        for-example-run-tests
-        ./the-built-executable
-        or-anything-else
-      allowlist: | # Optional. Absolute paths that may change, one per line. `*` also matches `/`.
-        /this/path/alone
-        /everything/below/this/*
-      workdir: /path/to/workdir # Optional. Defaults to `/workdir`. Changes under it are not checked.
-      image: some-image:a-tag # Optional. Defaults to Ubuntu. Must run as root to change the copied workspace.
+      arrange: | # 省略可。`sh` で実行されます。ここでの変更はチェックされません。
+        準備のためのコマンド
+        たとえば依存関係のインストール
+        ビルド
+        そのほか何でも
+      act: | # `sh` で実行されます。ここでの変更がチェックされます。
+        確かめたいコマンド
+        たとえばテストの実行
+        ./ビルドした実行ファイル
+        そのほか何でも
+      allowlist: | # 省略可。変更されてもよい絶対パスを1行に1つずつ書きます。`*` は `/` にもマッチします。
+        /このパスだけ
+        /この下のすべて/*
+      workdir: /作業ディレクトリのパス # 省略可。デフォルトは `/workdir` です。この下の変更はチェックされません。
+      image: イメージ名:タグ # 省略可。デフォルトはUbuntuです。コピーしたワークスペースを変更するため、rootで実行される必要があります。
 ```
 
 ## ライセンス

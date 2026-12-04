@@ -8,10 +8,10 @@
 ## インストール
 
 ```bash
-# Enable my Homebrew Tap (First time only)
+# 私のHomebrew Tapを有効にする（初回のみ）
 brew tap yuyuyuyuyu-dev/tap
 
-# Install the app
+# アプリをインストールする
 brew install --cask input-source-handler
 ```
 

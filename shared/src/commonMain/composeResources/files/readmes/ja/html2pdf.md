@@ -16,7 +16,7 @@ pkg install -y nodejs chromium
 ## 使い方
 
 ```bash
-npx @yuyuyuyuyu-dev/html2pdf --chromium-path {Chromium path} --src {Source HTML file path} --dest {Destination PDF path}
+npx @yuyuyuyuyu-dev/html2pdf --chromium-path {Chromiumのパス} --src {変換元のHTMLファイルのパス} --dest {出力先のPDFファイルのパス}
 ```
 
 **例**

@@ -35,7 +35,7 @@ gradle/libs.versions.toml
 
 ```toml
 [versions]
-composePwa = "x.x.x" # Please replace with the latest version.
+composePwa = "x.x.x" # 最新のバージョンに置き換えてください。
 
 [plugins]
 composePwa = { id = "dev.yuyuyuyuyu.composepwa", version.ref = "composePwa" }
