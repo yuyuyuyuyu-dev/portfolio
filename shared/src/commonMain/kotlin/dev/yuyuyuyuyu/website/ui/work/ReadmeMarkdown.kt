@@ -26,6 +26,7 @@ import com.mikepenz.markdown.m3.Markdown
 import com.mikepenz.markdown.m3.markdownColor
 import com.mikepenz.markdown.m3.markdownTypography
 import com.mikepenz.markdown.model.MarkdownTypography
+import com.mikepenz.markdown.model.rememberMarkdownState
 import dev.yuyuyuyuyu.website.data.Work
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
 import dev.yuyuyuyuyu.website.ui.theme.LocalCodeFontFamily
@@ -40,6 +41,7 @@ fun ReadmeMarkdown(
     work: Work,
     onScrollToHeading: (headingTop: Float) -> Unit,
 ) {
+    val readmeState = rememberMarkdownState(content = markdown)
     val headingsByAnchor = remember(markdown) { mutableMapOf<String, LayoutCoordinates>() }
     val uriHandler = LocalUriHandler.current
     val readmeUriHandler =
@@ -64,7 +66,7 @@ fun ReadmeMarkdown(
 
     CompositionLocalProvider(LocalUriHandler provides readmeUriHandler) {
         Markdown(
-            content = markdown,
+            markdownState = readmeState,
             modifier = Modifier.fillMaxWidth(),
             colors =
                 markdownColor(

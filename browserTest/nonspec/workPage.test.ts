@@ -149,13 +149,13 @@ test.describe("in English", () => {
 		const farAwayHeading = page.getByRole("heading", {
 			name: "Far away heading",
 		});
+		await expect(farAwayHeading).toBeAttached();
 		await expect(farAwayHeading).not.toBeInViewport();
 
 		// Act
 		await page
-			.getByText("Far away heading", { exact: true })
-			.first()
-			.click({ force: true, position: { x: 40, y: 10 } });
+			.getByRole("link", { name: "Far away heading" })
+			.click({ force: true });
 
 		// Assert
 		await expect(farAwayHeading).toBeInViewport();
