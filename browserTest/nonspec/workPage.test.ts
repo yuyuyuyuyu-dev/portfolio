@@ -96,6 +96,38 @@ test.describe("in English", () => {
 		}
 	});
 
+	test("should read the HTML of the README as a browser does", async ({
+		page,
+		externalServers,
+	}) => {
+		// Arrange
+		await externalServers.serveReadme(
+			"ComposePWA",
+			[
+				"# ComposePWA",
+				"",
+				"<img width=300 alt='Unquoted &#x26; sized' src=https://badges.example/unquoted.svg>",
+				"",
+			].join("\n"),
+		);
+		await externalServers.serveImage(
+			"https://badges.example/unquoted.svg",
+			1200,
+			600,
+		);
+
+		// Act
+		await page.goto("/#/gallery/ComposePWA");
+
+		// Assert
+		const image = page.getByRole("img", { name: "Unquoted & sized" });
+		await expect(image).toBeVisible();
+		expect(await image.boundingBox()).toMatchObject({
+			width: 300,
+			height: 150,
+		});
+	});
+
 	test("should scroll to the heading that a README link points to", async ({
 		page,
 		externalServers,

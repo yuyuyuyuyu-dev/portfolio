@@ -7,6 +7,9 @@ import org.intellij.markdown.MarkdownTokenTypes
 import org.intellij.markdown.ast.ASTNode
 import org.intellij.markdown.ast.findChildOfType
 import org.intellij.markdown.ast.getTextInNode
+import org.w3c.dom.HTMLElement
+import org.w3c.dom.asList
+import org.w3c.dom.parsing.DOMParser
 
 data class ReadmeImage(
     val source: String,
@@ -16,59 +19,87 @@ data class ReadmeImage(
     val linkTarget: String?,
 )
 
-private val htmlTagPattern = Regex(pattern = "<[^>]+>")
-private val htmlAttributePattern =
-    Regex(pattern = """([A-Za-z_:][-A-Za-z0-9_:.]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+private const val MARKDOWN_IMAGE_INDEX_ATTRIBUTE = "data-markdown-image-index"
 private val separatorTokenTypes = setOf(MarkdownTokenTypes.EOL, MarkdownTokenTypes.WHITE_SPACE)
-private val acceptedHtmlTagNames = setOf("a", "/a", "img", "br", "p", "/p", "picture", "/picture", "source")
+private val imageOnlyHtmlTagNames = setOf("a", "img", "br", "p", "picture", "source")
 
 fun imagesInReadmeParagraph(
     content: String,
     paragraph: ASTNode,
 ): List<ReadmeImage>? {
-    val collector = HtmlImageCollector()
-    val imagesOfChildren =
-        paragraph.children
-            .filterNot { child -> child.type in separatorTokenTypes }
-            .map { child -> imagesInParagraphChild(content = content, child = child, collector = collector) }
-    return if (imagesOfChildren.any { images -> images == null }) {
-        null
-    } else {
-        imagesOfChildren.filterNotNull().flatten().ifEmpty { null }
-    }
+    val children = paragraph.children.filterNot { child -> child.type in separatorTokenTypes }
+    val markdownImages = children.map { child -> markdownImageOf(content = content, node = child) }
+    val html =
+        children
+            .mapIndexed { index, child ->
+                when {
+                    child.type == MarkdownTokenTypes.HTML_TAG -> child.getTextInNode(content).toString()
+                    markdownImages[index] != null -> """<img $MARKDOWN_IMAGE_INDEX_ATTRIBUTE="$index">"""
+                    else -> return null
+                }
+            }.joinToString(separator = "")
+    return parsedHtmlBody(html = html)
+        ?.takeIf { body -> body.holdsOnlyImages() }
+        ?.let { body -> imagesIn(body = body, markdownImages = markdownImages) }
+        ?.ifEmpty { null }
 }
 
 fun imagesInReadmeHtmlBlock(
     content: String,
     htmlBlock: ASTNode,
-): List<ReadmeImage> {
-    val collector = HtmlImageCollector()
-    htmlTagPattern
-        .findAll(input = htmlBlock.getTextInNode(content))
-        .forEach { tag -> collector.accept(tag = tag.value) }
-    return collector.takeImages()
+): List<ReadmeImage> =
+    parsedHtmlBody(html = htmlBlock.getTextInNode(content).toString())
+        ?.let { body -> imagesIn(body = body, markdownImages = emptyList()) }
+        .orEmpty()
+
+@OptIn(ExperimentalWasmJsInterop::class)
+private fun parsedHtmlBody(html: String): HTMLElement? {
+    val document = DOMParser().parseFromString(str = html, type = "text/html".toJsString())
+    return document.body
 }
 
-private fun imagesInParagraphChild(
+private fun HTMLElement.holdsOnlyImages(): Boolean =
+    textContent.isNullOrBlank() &&
+        getElementsByTagName("*").asList().all { element -> element.localName in imageOnlyHtmlTagNames }
+
+private fun imagesIn(
+    body: HTMLElement,
+    markdownImages: List<ReadmeImage?>,
+): List<ReadmeImage> =
+    body.getElementsByTagName("img").asList().mapNotNull { image ->
+        val enclosingLinkTarget = image.closest("a[href]")?.getAttribute("href")
+        val markdownImage =
+            image.getAttribute(MARKDOWN_IMAGE_INDEX_ATTRIBUTE)?.toIntOrNull()?.let { index -> markdownImages[index] }
+        if (markdownImage != null) {
+            markdownImage.copy(linkTarget = markdownImage.linkTarget ?: enclosingLinkTarget)
+        } else {
+            image.getAttribute("src")?.let { source ->
+                ReadmeImage(
+                    source = source,
+                    description = image.getAttribute("alt"),
+                    width = image.getAttribute("width")?.toIntOrNull(),
+                    height = image.getAttribute("height")?.toIntOrNull(),
+                    linkTarget = enclosingLinkTarget,
+                )
+            }
+        }
+    }
+
+private fun markdownImageOf(
     content: String,
-    child: ASTNode,
-    collector: HtmlImageCollector,
-): List<ReadmeImage>? =
-    when (child.type) {
+    node: ASTNode,
+): ReadmeImage? =
+    when (node.type) {
         MarkdownElementTypes.IMAGE -> {
-            listOfNotNull(markdownImage(content = content, imageNode = child, linkTarget = null))
+            markdownImage(content = content, imageNode = node, linkTarget = null)
         }
 
         MarkdownElementTypes.INLINE_LINK -> {
-            linkedImageNode(inlineLink = child)?.let { linkedImage ->
+            linkedImageNode(inlineLink = node)?.let { linkedImage ->
                 val linkTarget =
-                    child.findChildOfType(MarkdownElementTypes.LINK_DESTINATION)?.getTextInNode(content)?.toString()
-                listOfNotNull(markdownImage(content = content, imageNode = linkedImage, linkTarget = linkTarget))
+                    node.findChildOfType(MarkdownElementTypes.LINK_DESTINATION)?.getTextInNode(content)?.toString()
+                markdownImage(content = content, imageNode = linkedImage, linkTarget = linkTarget)
             }
-        }
-
-        MarkdownTokenTypes.HTML_TAG -> {
-            if (collector.accept(tag = child.getTextInNode(content).toString())) collector.takeImages() else null
         }
 
         else -> {
@@ -98,54 +129,3 @@ private fun markdownImage(
         linkTarget = linkTarget,
     )
 }
-
-private class HtmlImageCollector {
-    private var linkTarget: String? = null
-    private val images = mutableListOf<ReadmeImage>()
-
-    fun accept(tag: String): Boolean {
-        val tagName =
-            tag
-                .removePrefix("<")
-                .takeWhile { character -> character.isLetterOrDigit() || character == '/' }
-                .lowercase()
-        val attributes =
-            htmlAttributePattern.findAll(input = tag).associate { attribute ->
-                val (name, doubleQuotedValue, singleQuotedValue) = attribute.destructured
-                name.lowercase() to decodeHtmlEntities(text = doubleQuotedValue.ifEmpty { singleQuotedValue })
-            }
-        when (tagName) {
-            "a" -> {
-                linkTarget = attributes["href"]
-            }
-
-            "/a" -> {
-                linkTarget = null
-            }
-
-            "img" -> {
-                attributes["src"]?.let { source ->
-                    images +=
-                        ReadmeImage(
-                            source = source,
-                            description = attributes["alt"],
-                            width = attributes["width"]?.toIntOrNull(),
-                            height = attributes["height"]?.toIntOrNull(),
-                            linkTarget = linkTarget,
-                        )
-                }
-            }
-        }
-        return tagName in acceptedHtmlTagNames
-    }
-
-    fun takeImages(): List<ReadmeImage> = images.toList().also { images.clear() }
-}
-
-private fun decodeHtmlEntities(text: String): String =
-    text
-        .replace("&quot;", "\"")
-        .replace("&#39;", "'")
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&amp;", "&")
