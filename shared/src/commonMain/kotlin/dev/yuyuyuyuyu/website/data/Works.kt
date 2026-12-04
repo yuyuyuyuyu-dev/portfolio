@@ -15,7 +15,7 @@ val works =
             name = "input-source-handler",
             category = WorkCategory.App,
             about = Res.string.about_input_source_handler,
-            techs = listOf("Swift", "SwiftUI"),
+            techs = listOf(Tech.Swift, Tech.SwiftUI),
             platforms = listOf("macOS"),
             distribution = null,
         ),
@@ -23,7 +23,7 @@ val works =
             name = "uncompressed-cd-ripper",
             category = WorkCategory.App,
             about = Res.string.about_uncompressed_cd_ripper,
-            techs = listOf("Tauri", "TypeScript", "React", "Rust"),
+            techs = listOf(Tech.Tauri, Tech.TypeScript, Tech.React, Tech.Rust),
             platforms = listOf("macOS", "Windows", "Linux"),
             distribution = null,
         ),
@@ -31,7 +31,7 @@ val works =
             name = "html2pdf",
             category = WorkCategory.CliTool,
             about = Res.string.about_html2pdf,
-            techs = listOf("TypeScript", "Node.js"),
+            techs = listOf(Tech.TypeScript, Tech.NodeJs),
             platforms = listOf("CLI"),
             distribution =
                 DistributionLink(
@@ -43,7 +43,7 @@ val works =
             name = "CreateTypography",
             category = WorkCategory.Library,
             about = Res.string.about_create_typography,
-            techs = listOf("Kotlin", "Jetpack Compose", "Compose Multiplatform"),
+            techs = listOf(Tech.Kotlin, Tech.JetpackCompose, Tech.ComposeMultiplatform),
             platforms = listOf("Android", "iOS", "Web"),
             distribution =
                 DistributionLink(
@@ -55,7 +55,7 @@ val works =
             name = "my-composables",
             category = WorkCategory.Library,
             about = Res.string.about_my_composables,
-            techs = listOf("Kotlin", "Compose Multiplatform"),
+            techs = listOf(Tech.Kotlin, Tech.ComposeMultiplatform),
             platforms = listOf("Android", "iOS", "Desktop", "Web"),
             distribution =
                 DistributionLink(
@@ -67,7 +67,7 @@ val works =
             name = "ComposePWA",
             category = WorkCategory.Plugin,
             about = Res.string.about_compose_pwa,
-            techs = listOf("Kotlin", "Compose Multiplatform", "Gradle"),
+            techs = listOf(Tech.Kotlin, Tech.ComposeMultiplatform, Tech.Gradle),
             platforms = listOf("Gradle"),
             distribution =
                 DistributionLink(
@@ -79,7 +79,7 @@ val works =
             name = "assert-no-unexpected-changes",
             category = WorkCategory.GitHubAction,
             about = Res.string.about_assert_no_unexpected_changes,
-            techs = listOf("GitHub Actions", "Bash", "Docker"),
+            techs = listOf(Tech.GitHubActions, Tech.Bash, Tech.Docker),
             platforms = listOf("GitHub Actions"),
             distribution = null,
         ),

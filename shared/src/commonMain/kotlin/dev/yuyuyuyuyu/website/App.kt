@@ -1,50 +1,61 @@
 package dev.yuyuyuyuyu.website
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import dev.yuyuyuyuyu.website.data.Work
 import dev.yuyuyuyuyu.website.data.works
+import dev.yuyuyuyuyu.website.language.LocalSiteLanguage
+import dev.yuyuyuyuyu.website.language.SiteLanguage
+import dev.yuyuyuyuyu.website.language.applySiteLanguage
+import dev.yuyuyuyuyu.website.language.restoreSiteLanguage
+import dev.yuyuyuyuyu.website.language.saveSiteLanguage
+import dev.yuyuyuyuyu.website.navigation.Route
+import dev.yuyuyuyuyu.website.navigation.openInBrowser
+import dev.yuyuyuyuyu.website.navigation.rememberBrowserRoute
 import dev.yuyuyuyuyu.website.ui.gallery.GalleryScreen
+import dev.yuyuyuyuyu.website.ui.licenses.LicensesScreen
 import dev.yuyuyuyuyu.website.ui.theme.WebsiteTheme
 import dev.yuyuyuyuyu.website.ui.top.TopScreen
 import dev.yuyuyuyuyu.website.ui.work.WorkDetailScreen
 
-private sealed interface Screen {
-    data object Top : Screen
-
-    data object Gallery : Screen
-
-    data class WorkDetail(
-        val work: Work,
-    ) : Screen
-}
-
 @Composable
 fun App() {
-    var currentScreen by remember { mutableStateOf<Screen>(Screen.Top) }
-    val openTop = { currentScreen = Screen.Top }
-    val openGallery = { currentScreen = Screen.Gallery }
+    val route by rememberBrowserRoute(works = works)
+    var language by remember { mutableStateOf(restoreSiteLanguage().also(::applySiteLanguage)) }
+    val selectLanguage = { selectedLanguage: SiteLanguage ->
+        applySiteLanguage(language = selectedLanguage)
+        saveSiteLanguage(language = selectedLanguage)
+        language = selectedLanguage
+    }
 
-    WebsiteTheme {
-        when (val screen = currentScreen) {
-            Screen.Top -> {
-                TopScreen(onOpenTop = openTop, onOpenGallery = openGallery)
-            }
+    CompositionLocalProvider(LocalSiteLanguage provides language) {
+        key(language, route) {
+            WebsiteTheme {
+                when (val currentRoute = route) {
+                    Route.Top -> {
+                        TopScreen(works = works, onNavigate = ::openInBrowser, onSelectLanguage = selectLanguage)
+                    }
 
-            Screen.Gallery -> {
-                GalleryScreen(
-                    works = works,
-                    onOpenTop = openTop,
-                    onOpenGallery = openGallery,
-                    onOpenWork = { work -> currentScreen = Screen.WorkDetail(work = work) },
-                )
-            }
+                    Route.Gallery -> {
+                        GalleryScreen(works = works, onNavigate = ::openInBrowser, onSelectLanguage = selectLanguage)
+                    }
 
-            is Screen.WorkDetail -> {
-                WorkDetailScreen(work = screen.work, onOpenTop = openTop, onOpenGallery = openGallery)
+                    is Route.WorkDetail -> {
+                        WorkDetailScreen(
+                            work = currentRoute.work,
+                            onNavigate = ::openInBrowser,
+                            onSelectLanguage = selectLanguage,
+                        )
+                    }
+
+                    Route.Licenses -> {
+                        LicensesScreen(onNavigate = ::openInBrowser, onSelectLanguage = selectLanguage)
+                    }
+                }
             }
         }
     }

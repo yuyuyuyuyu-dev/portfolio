@@ -12,13 +12,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.yuyuyuyuyu.website.data.Tech
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
 import dev.yuyuyuyuyu.website.ui.theme.LocalCodeFontFamily
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TechChips(
-    techs: List<String>,
+    techs: List<Tech>,
     modifier: Modifier = Modifier,
 ) {
     FlowRow(
@@ -26,7 +27,7 @@ fun TechChips(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        techs.forEach { tech -> TechChip(label = tech) }
+        techs.forEach { tech -> TechChip(label = tech.label) }
     }
 }
 

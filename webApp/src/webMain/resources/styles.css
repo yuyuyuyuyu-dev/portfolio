@@ -21,6 +21,7 @@ body {
 	font-weight: 100 900;
 }
 
-div:has(> .business-card) {
+div:has(> .business-card),
+div:has(> .readme-image) {
 	pointer-events: none;
 }

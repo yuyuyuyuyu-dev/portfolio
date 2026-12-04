@@ -46,9 +46,17 @@
     <string name="detail_source_note">This text is the README.md of %1$s, shown as it is.</string>
     <string name="detail_releases">Releases</string>
     <string name="detail_readme_unavailable">This README cannot be shown here yet.</string>
+    <string name="detail_readme_load_failed">The README could not be loaded.</string>
     <string name="detail_read_on_github">Read it on GitHub</string>
     <string name="detail_back_to_gallery">Back to Gallery</string>
     <string name="translation_badge">Translation</string>
     <string name="translation_note">This text is a translation of the README.md of the repository. The original may be newer.</string>
     <string name="read_original">Read the original</string>
+
+    <string name="licenses_title">Licenses</string>
+    <string name="licenses_description">The fonts and libraries this site uses, and their licenses.</string>
+    <string name="licenses_fonts">Fonts</string>
+    <string name="licenses_libraries">Libraries</string>
+    <string name="licenses_show_text">Show the license text</string>
+    <string name="licenses_hide_text">Hide the license text</string>
 </resources>

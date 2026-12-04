@@ -17,6 +17,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.yuyuyuyuyu.website.data.Work
+import dev.yuyuyuyuyu.website.language.SiteLanguage
+import dev.yuyuyuyuyu.website.navigation.Route
 import dev.yuyuyuyuyu.website.ui.components.AdaptiveGrid
 import dev.yuyuyuyuyu.website.ui.components.PageColumn
 import dev.yuyuyuyuyu.website.ui.components.SectionHeading
@@ -33,14 +35,13 @@ import website.shared.generated.resources.gallery_works
 @Composable
 fun GalleryScreen(
     works: List<Work>,
-    onOpenTop: () -> Unit,
-    onOpenGallery: () -> Unit,
-    onOpenWork: (Work) -> Unit,
+    onNavigate: (Route) -> Unit,
+    onSelectLanguage: (SiteLanguage) -> Unit,
 ) {
     SitePage(
         currentSection = SiteSection.Gallery,
-        onOpenTop = onOpenTop,
-        onOpenGallery = onOpenGallery,
+        onNavigate = onNavigate,
+        onSelectLanguage = onSelectLanguage,
     ) {
         PageColumn(verticalPadding = PaddingValues(top = 56.dp, bottom = 80.dp), spacing = 56.dp) {
             SectionHeading(
@@ -57,7 +58,11 @@ fun GalleryScreen(
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 WorksHeading(workCount = works.size)
                 AdaptiveGrid(items = works, minCellWidth = 340.dp, spacing = 16.dp) { work, cellModifier ->
-                    WorkCard(work = work, onOpenWork = { onOpenWork(work) }, modifier = cellModifier)
+                    WorkCard(
+                        work = work,
+                        onOpenWork = { onNavigate(Route.WorkDetail(work = work)) },
+                        modifier = cellModifier,
+                    )
                 }
             }
         }

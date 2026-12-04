@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.yuyuyuyuyu.website.language.SiteLanguage
+import dev.yuyuyuyuyu.website.navigation.Route
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
 import dev.yuyuyuyuyu.website.ui.theme.LocalCodeFontFamily
 import org.jetbrains.compose.resources.stringResource
@@ -29,9 +31,9 @@ import website.shared.generated.resources.footer_licenses
 
 @Composable
 fun SitePage(
-    currentSection: SiteSection,
-    onOpenTop: () -> Unit,
-    onOpenGallery: () -> Unit,
+    currentSection: SiteSection?,
+    onNavigate: (Route) -> Unit,
+    onSelectLanguage: (SiteLanguage) -> Unit,
     scrollState: ScrollState = rememberScrollState(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
@@ -44,17 +46,17 @@ fun SitePage(
     ) {
         SiteHeader(
             currentSection = currentSection,
-            onOpenTop = onOpenTop,
-            onOpenGallery = onOpenGallery,
+            onNavigate = onNavigate,
+            onSelectLanguage = onSelectLanguage,
         )
         Column(modifier = Modifier.fillMaxWidth(), content = content)
-        SiteFooter()
+        SiteFooter(onOpenLicenses = { onNavigate(Route.Licenses) })
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SiteFooter() {
+private fun SiteFooter(onOpenLicenses: () -> Unit) {
     Column(modifier = Modifier.background(GruvboxLight.surface)) {
         HorizontalDivider(color = GruvboxLight.border)
         PageColumn(verticalPadding = PaddingValues(vertical = 20.dp)) {
@@ -71,7 +73,7 @@ private fun SiteFooter() {
                     color = GruvboxLight.textMuted,
                 )
                 Box(
-                    modifier = Modifier.heightIn(min = 44.dp).clickableWithHandCursor(onClick = {}),
+                    modifier = Modifier.heightIn(min = 44.dp).clickableWithHandCursor(onClick = onOpenLicenses),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(

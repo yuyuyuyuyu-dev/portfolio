@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.yuyuyuyuyu.website.data.TechKind
+import dev.yuyuyuyuyu.website.data.Work
 import dev.yuyuyuyuyu.website.ui.components.AdaptiveGrid
 import dev.yuyuyuyuyu.website.ui.components.PageColumn
 import dev.yuyuyuyuyu.website.ui.components.SectionHeading
@@ -46,51 +48,48 @@ private data class TechUsage(
     val workCount: Int,
 )
 
-private val stackTotals =
+private fun stackTotals(works: List<Work>): List<StackTotal> =
     listOf(
-        StackTotal(count = 7, label = Res.string.stack_works),
-        StackTotal(count = 14, label = Res.string.stack_technologies),
-        StackTotal(count = 5, label = Res.string.stack_categories),
+        StackTotal(count = works.size, label = Res.string.stack_works),
+        StackTotal(count = works.flatMap { work -> work.techs }.distinct().size, label = Res.string.stack_technologies),
+        StackTotal(count = works.map { work -> work.category }.distinct().size, label = Res.string.stack_categories),
     )
 
-private val languageUsages =
-    listOf(
-        TechUsage(techName = "Kotlin", workCount = 3),
-        TechUsage(techName = "TypeScript", workCount = 2),
-        TechUsage(techName = "Bash", workCount = 1),
-        TechUsage(techName = "Rust", workCount = 1),
-        TechUsage(techName = "Swift", workCount = 1),
-    )
-
-private val frameworkUsages =
-    listOf(
-        TechUsage(techName = "Compose Multiplatform", workCount = 3),
-        TechUsage(techName = "Docker", workCount = 1),
-        TechUsage(techName = "GitHub Actions", workCount = 1),
-        TechUsage(techName = "Gradle", workCount = 1),
-        TechUsage(techName = "Jetpack Compose", workCount = 1),
-        TechUsage(techName = "Node.js", workCount = 1),
-        TechUsage(techName = "React", workCount = 1),
-        TechUsage(techName = "SwiftUI", workCount = 1),
-        TechUsage(techName = "Tauri", workCount = 1),
-    )
+private fun techUsages(
+    works: List<Work>,
+    kind: TechKind,
+): List<TechUsage> =
+    works
+        .flatMap { work -> work.techs.distinct() }
+        .filter { tech -> tech.kind == kind }
+        .groupingBy { tech -> tech }
+        .eachCount()
+        .map { (tech, workCount) -> TechUsage(techName = tech.label, workCount = workCount) }
+        .sortedWith(
+            compareByDescending<TechUsage> { usage -> usage.workCount }
+                .thenBy { usage -> usage.techName.lowercase() },
+        )
 
 @Composable
-fun TechStackSection() {
+fun TechStackSection(works: List<Work>) {
     PageColumn(verticalPadding = PaddingValues(vertical = 64.dp), spacing = 32.dp) {
         SectionHeading(
             eyebrow = "// tech-stack",
             title = stringResource(Res.string.stack_title),
             description = stringResource(Res.string.stack_description),
         )
-        AdaptiveGrid(items = stackTotals, minCellWidth = 220.dp, spacing = 16.dp) { total, cellModifier ->
+        AdaptiveGrid(
+            items = stackTotals(works = works),
+            minCellWidth = 220.dp,
+            spacing = 16.dp,
+        ) { total, cellModifier ->
             StackTotalTile(total = total, modifier = cellModifier)
         }
         AdaptiveGrid(
             items =
                 listOf(
-                    Res.string.stack_languages to languageUsages,
-                    Res.string.stack_frameworks to frameworkUsages,
+                    Res.string.stack_languages to techUsages(works = works, kind = TechKind.Language),
+                    Res.string.stack_frameworks to techUsages(works = works, kind = TechKind.FrameworkOrTool),
                 ),
             minCellWidth = 420.dp,
             spacing = 24.dp,

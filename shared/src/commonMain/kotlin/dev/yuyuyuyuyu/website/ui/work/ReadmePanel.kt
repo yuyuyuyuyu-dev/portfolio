@@ -27,12 +27,17 @@ import dev.yuyuyuyuyu.website.data.Work
 import dev.yuyuyuyuyu.website.ui.components.IconTextLink
 import dev.yuyuyuyuyu.website.ui.theme.GruvboxLight
 import dev.yuyuyuyuyu.website.ui.theme.LocalCodeFontFamily
+import kotlinx.browser.window
+import kotlinx.coroutines.await
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.MissingResourceException
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
+import org.w3c.fetch.Response
 import website.shared.generated.resources.Res
 import website.shared.generated.resources.detail_read_on_github
+import website.shared.generated.resources.detail_readme_load_failed
 import website.shared.generated.resources.detail_readme_unavailable
 import website.shared.generated.resources.ic_file
 import website.shared.generated.resources.ic_open_in_new
@@ -43,7 +48,9 @@ import website.shared.generated.resources.translation_note
 private sealed interface ReadmeLoading {
     data object InProgress : ReadmeLoading
 
-    data object NotFound : ReadmeLoading
+    data object NotTranslated : ReadmeLoading
+
+    data object LoadFailed : ReadmeLoading
 
     data class Loaded(
         val markdown: String,
@@ -54,10 +61,16 @@ private sealed interface ReadmeLoading {
 fun ReadmePanel(
     work: Work,
     showsTranslation: Boolean,
+    onScrollToHeading: (headingTop: Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val readme by produceState<ReadmeLoading>(initialValue = ReadmeLoading.InProgress, work, showsTranslation) {
-        value = loadBundledReadme(workName = work.name, inJapanese = showsTranslation)
+        value =
+            if (showsTranslation) {
+                loadBundledTranslation(workName = work.name)
+            } else {
+                fetchReadme(url = work.readmeUrl)
+            }
     }
     val shape = RoundedCornerShape(size = 10.dp)
     Column(
@@ -74,26 +87,40 @@ fun ReadmePanel(
         }
         Column(modifier = Modifier.padding(all = 32.dp)) {
             when (val loading = readme) {
-                ReadmeLoading.InProgress -> Unit
-                ReadmeLoading.NotFound -> ReadmeUnavailable(work = work)
-                is ReadmeLoading.Loaded -> ReadmeMarkdown(markdown = loading.markdown)
+                ReadmeLoading.InProgress -> {}
+
+                ReadmeLoading.NotTranslated -> {
+                    ReadmeUnavailable(work = work, message = Res.string.detail_readme_unavailable)
+                }
+
+                ReadmeLoading.LoadFailed -> {
+                    ReadmeUnavailable(work = work, message = Res.string.detail_readme_load_failed)
+                }
+
+                is ReadmeLoading.Loaded -> {
+                    ReadmeMarkdown(markdown = loading.markdown, work = work, onScrollToHeading = onScrollToHeading)
+                }
             }
         }
     }
 }
 
 @OptIn(ExperimentalResourceApi::class)
-private suspend fun loadBundledReadme(
-    workName: String,
-    inJapanese: Boolean,
-): ReadmeLoading {
-    val languageDirectory = if (inJapanese) "ja" else "en"
-    val readmePath = "files/readmes/$languageDirectory/$workName.md"
-    return try {
-        ReadmeLoading.Loaded(markdown = Res.readBytes(path = readmePath).decodeToString())
+private suspend fun loadBundledTranslation(workName: String): ReadmeLoading =
+    try {
+        ReadmeLoading.Loaded(markdown = Res.readBytes(path = "files/readmes/ja/$workName.md").decodeToString())
     } catch (_: MissingResourceException) {
-        ReadmeLoading.NotFound
+        ReadmeLoading.NotTranslated
     }
+
+@OptIn(ExperimentalWasmJsInterop::class)
+private suspend fun fetchReadme(url: String): ReadmeLoading {
+    val markdown =
+        runCatching {
+            val response = window.fetch(input = url).await<Response>()
+            if (response.ok) response.text().await<JsString>().toString() else null
+        }.getOrNull()
+    return markdown?.let { ReadmeLoading.Loaded(markdown = it) } ?: ReadmeLoading.LoadFailed
 }
 
 @Composable
@@ -173,11 +200,14 @@ private fun TranslationNote(
 }
 
 @Composable
-private fun ReadmeUnavailable(work: Work) {
+private fun ReadmeUnavailable(
+    work: Work,
+    message: StringResource,
+) {
     val uriHandler = LocalUriHandler.current
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = stringResource(Res.string.detail_readme_unavailable),
+            text = stringResource(message),
             fontSize = 15.sp,
             color = GruvboxLight.textSecondary,
         )

@@ -18,9 +18,10 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.yuyuyuyuyu.website.language.LocalSiteLanguage
+import dev.yuyuyuyuyu.website.language.SiteLanguage
 import dev.yuyuyuyuyu.website.ui.components.LinkButton
 import dev.yuyuyuyuyu.website.ui.components.LinkButtonStyle
 import dev.yuyuyuyuyu.website.ui.components.PageColumn
@@ -42,7 +43,8 @@ fun HeroSection(
     onOpenGallery: () -> Unit,
     onScrollToContact: () -> Unit,
 ) {
-    val cardSide = if (Locale.current.language == "ja") BusinessCardSide.Front else BusinessCardSide.Back
+    val cardSide =
+        if (LocalSiteLanguage.current == SiteLanguage.Japanese) BusinessCardSide.Front else BusinessCardSide.Back
     PageColumn(verticalPadding = PaddingValues(top = 72.dp, bottom = 64.dp)) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             if (maxWidth >= twoColumnMinWidth) {
