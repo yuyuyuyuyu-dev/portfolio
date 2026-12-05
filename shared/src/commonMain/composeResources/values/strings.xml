@@ -34,7 +34,7 @@
     <string name="category_plugin">Plugin</string>
     <string name="category_github_action">GitHub Action</string>
 
-    <string name="about_input_source_handler">A simple macOS utility to switch input sources using custom keyboard shortcuts.</string>
+    <string name="about_input_source_handler">A simple macOS utility to switch input sources with preset keyboard shortcuts.</string>
     <string name="about_uncompressed_cd_ripper">This app rips CDs without compression.</string>
     <string name="about_html2pdf">Converts HTML to PDF using Chromium.</string>
     <string name="about_create_typography">A library for Android and Compose Multiplatform, provide functions that create Typography from font name or FontFamily.</string>

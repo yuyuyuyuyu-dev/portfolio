@@ -34,7 +34,7 @@
     <string name="category_plugin">プラグイン</string>
     <string name="category_github_action">GitHub Actions</string>
 
-    <string name="about_input_source_handler">好きなキーボードショートカットで入力ソースを切り替える、macOS用のシンプルなユーティリティ</string>
+    <string name="about_input_source_handler">決まったキーボードショートカットで入力ソースを切り替える、macOS用のシンプルなユーティリティ</string>
     <string name="about_uncompressed_cd_ripper">CDを無圧縮でリッピングするデスクトップアプリ</string>
     <string name="about_html2pdf">Chromiumを使ってHTMLをPDFに変換するツール</string>
     <string name="about_create_typography">フォント名やFontFamilyからTypographyを作成する関数を提供する、AndroidとCompose Multiplatform用のライブラリ</string>
