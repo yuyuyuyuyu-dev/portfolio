@@ -1,6 +1,6 @@
 # Input Source Handler
 
-独自のキーボードショートカットで入力ソースを切り替える、macOS用のシンプルなユーティリティです。
+決まったキーボードショートカットで入力ソースを切り替える、macOS用のシンプルなユーティリティです。
 
 - `Control + Shift + J` を `かな` キーに割り当てます。
 - `Control + Shift + ;` を `英数` キーに割り当てます。
@@ -8,7 +8,7 @@
 ## インストール
 
 ```bash
-# 私のHomebrew Tapを有効にする（初回のみ）
+# yuyuyuyuyu-devのHomebrew Tapを有効にする（初回のみ）
 brew tap yuyuyuyuyu-dev/tap
 
 # アプリをインストールする
