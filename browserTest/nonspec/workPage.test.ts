@@ -182,6 +182,11 @@ test.describe("in Japanese", () => {
 	});
 
 	test("should say that a work has no translation yet", async ({ page }) => {
+		// Arrange
+		await page.route("**/files/readmes/ja/html2pdf.md", (route) =>
+			route.fulfill({ status: 404 }),
+		);
+
 		// Act
 		await page.goto("/#/gallery/html2pdf");
 
