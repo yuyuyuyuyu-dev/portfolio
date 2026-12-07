@@ -1,0 +1,62 @@
+<resources>
+    <string name="nav_top">トップ</string>
+    <string name="nav_gallery">ギャラリー</string>
+    <string name="footer_licenses">ライセンス</string>
+
+    <string name="hero_name">小林 勇</string>
+    <string name="hero_role">デベロッパーツールエンジニア</string>
+    <string name="hero_see_works">作ったものを見る</string>
+    <string name="hero_contact">連絡する</string>
+
+    <string name="stack_title">技術スタック</string>
+    <string name="stack_description">ギャラリーに載せた作品で使った技術を、作品の数で数えています。</string>
+    <string name="stack_works">作品</string>
+    <string name="stack_technologies">使った技術</string>
+    <string name="stack_categories">カテゴリ</string>
+    <string name="stack_languages">言語</string>
+    <string name="stack_frameworks">フレームワーク・ツール</string>
+    <string name="stack_count">%1$d件</string>
+
+    <string name="contact_title">連絡先</string>
+    <string name="contact_email">メール</string>
+
+    <string name="support_title">支援</string>
+    <string name="support_description">作ったものが役に立ったら、支援してもらえるとうれしいです。</string>
+
+    <string name="gallery_title">ギャラリー</string>
+    <string name="gallery_description">今も提供し、メンテナンスを続けているものです。各ページには、リポジトリのREADMEを日本語に訳して載せています。</string>
+    <string name="gallery_works">作ったもの</string>
+    <string name="read_readme">READMEを読む</string>
+
+    <string name="category_app">アプリ</string>
+    <string name="category_cli_tool">CLIツール</string>
+    <string name="category_library">ライブラリ</string>
+    <string name="category_plugin">プラグイン</string>
+    <string name="category_github_action">GitHub Actions</string>
+
+    <string name="about_input_source_handler">決まったキーボードショートカットで入力ソースを切り替える、macOS用のシンプルなユーティリティ</string>
+    <string name="about_uncompressed_cd_ripper">CDを無圧縮でリッピングするデスクトップアプリ</string>
+    <string name="about_html2pdf">Chromiumを使ってHTMLをPDFに変換するツール</string>
+    <string name="about_create_typography">フォント名やFontFamilyからTypographyを作成する関数を提供する、AndroidとCompose Multiplatform用のライブラリ</string>
+    <string name="about_my_composables">自作のComposable関数をまとめたライブラリ</string>
+    <string name="about_compose_pwa">Compose Multiplatform製WebアプリをPWA化するGradleプラグイン</string>
+    <string name="about_assert_no_unexpected_changes">デスクトップアプリやCLIツールなどが、予期しない変更を加えないことを検証するアクション</string>
+
+    <string name="detail_tech_stack">使っている技術</string>
+    <string name="detail_source_note">この説明は、%1$s の README.md を日本語に訳したものです。</string>
+    <string name="detail_releases">リリース</string>
+    <string name="detail_readme_unavailable">このページでは、まだREADMEを表示できません。</string>
+    <string name="detail_readme_load_failed">READMEを読み込めませんでした。</string>
+    <string name="detail_read_on_github">GitHubで読む</string>
+    <string name="detail_back_to_gallery">ギャラリーに戻る</string>
+    <string name="translation_badge">日本語訳</string>
+    <string name="translation_note">この説明は、リポジトリの README.md（英語）を日本語に訳したものです。原文のほうが新しい場合があります。</string>
+    <string name="read_original">原文を読む</string>
+
+    <string name="licenses_title">ライセンス</string>
+    <string name="licenses_description">このサイトで使っているフォントとライブラリと、それぞれのライセンスです。</string>
+    <string name="licenses_fonts">フォント</string>
+    <string name="licenses_libraries">ライブラリ</string>
+    <string name="licenses_show_text">ライセンス本文を表示</string>
+    <string name="licenses_hide_text">ライセンス本文を隠す</string>
+</resources>

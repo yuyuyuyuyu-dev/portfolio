@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yuyuyuyuyu.dev</title>
+    <link type="text/css" rel="stylesheet" href="styles.css">
+    <script>
+        for (const property of ["language", "languages"]) {
+            const browserImplementation = Object.getOwnPropertyDescriptor(Navigator.prototype, property);
+            Object.defineProperty(Navigator.prototype, property, Object.assign({}, browserImplementation, {
+                get: function () {
+                    if (!window.overriddenLanguage) return browserImplementation.get.apply(this);
+                    return property === "language" ? window.overriddenLanguage : [window.overriddenLanguage];
+                }
+            }));
+        }
+
+        window.overrideBrowserLanguage = (languageTag) => {
+            if (window.overriddenLanguage === languageTag) return;
+            window.overriddenLanguage = languageTag;
+            window.dispatchEvent(new Event("languagechange"));
+        };
+    </script>
+</head>
+<body style="text-align: center; align-content: center; background: #f9f5d7">
+    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 50 50" role="presentation">
+        <circle cx="25" cy="25" r="20" stroke="#ccc" stroke-width="4" fill="none"/>
+        <circle cx="25" cy="25" r="20" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round"
+                stroke-dasharray="90 125">
+            <animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="1s"
+                              repeatCount="indefinite"/>
+        </circle>
+    </svg>
+    <script type="application/javascript" src="webApp.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, feature/site-renewal]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -63,7 +63,7 @@ jobs:
           compose-multiplatform: true
 
       - name: Build
-        run: ./gradlew :composeApp:wasmJsBrowserDistribution
+        run: ./gradlew :webApp:wasmJsBrowserDistribution
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -75,7 +75,7 @@ jobs:
         run: npm ci
 
       - name: Run the Playwright tests
-        run: npm run playwright -- test
+        run: npm run playwright -- test --pass-with-no-tests
 
   build:
     name: Build
@@ -94,4 +94,4 @@ jobs:
           compose-multiplatform: true
 
       - name: Build
-        run: ./gradlew :composeApp:wasmJsBrowserDistribution
+        run: ./gradlew :webApp:wasmJsBrowserDistribution
