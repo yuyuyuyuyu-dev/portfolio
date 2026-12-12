@@ -25,7 +25,7 @@ fun restoreSiteLanguage(): SiteLanguage {
 }
 
 fun saveSiteLanguage(language: SiteLanguage) {
-    runCatching { window.localStorage.setItem(STORAGE_KEY, language.tag) }
+    val _ = runCatching { window.localStorage.setItem(STORAGE_KEY, language.tag) }
 }
 
 fun applySiteLanguage(language: SiteLanguage) {
