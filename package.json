@@ -9,7 +9,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
-		"@playwright/test": "1.65.2",
+		"@playwright/test": "1.66.0",
 		"diff": "9.0.0",
 		"http-server": "14.1.1"
 	}
